@@ -1,0 +1,47 @@
+{
+  "manifest_version": 3,
+  "name": "CogniLens",
+  "version": "1.0.0",
+  "description": "AI-powered text analysis toolkit with translation, tone analysis, and custom styling",
+  "permissions": ["activeTab", "scripting", "storage"],
+  "host_permissions": ["<all_urls>"],
+  "content_scripts": [
+    {
+      "matches": ["<all_urls>"],
+      "js": ["content.js"],
+      "css": ["styles.css"]
+    }
+  ],
+  "action": {
+    "default_popup": "popup.html",
+    "default_icon": {
+      "16": "icons/icon16.jpg",
+      "48": "icons/icon48.jpg",
+      "128": "icons/icon128.jpg"
+    }
+  },
+  "icons": {
+    "16": "icons/icon16.jpg",
+    "48": "icons/icon48.jpg",
+    "128": "icons/icon128.jpg"
+  },
+  "web_accessible_resources": [
+    {
+      "resources": [
+        "logo.png",
+        "icons/ask.jpg",
+        "icons/available.jpg",
+        "icons/definition.jpg",
+        "icons/expanded.jpg",
+        "icons/rewrite.jpg",
+        "icons/setting.jpg",
+        "icons/simplified.jpg",
+        "icons/summerize.jpg",
+        "icons/tone.jpg",
+        "icons/translate.jpg",
+        "icons/unavailable.jpg"
+      ],
+      "matches": ["<all_urls>"]
+    }
+  ]
+}

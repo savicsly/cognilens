@@ -1,0 +1,476 @@
+:root {
+  --cognilens-primary: #667eea;
+  --cognilens-secondary: #764ba2;
+  --cognilens-primary-rgb: 102, 126, 234;
+  --cognilens-bg: white;
+  --cognilens-text: #333;
+}
+
+[data-cognilens-theme="purple"] {
+  --cognilens-primary: #667eea;
+  --cognilens-secondary: #764ba2;
+  --cognilens-primary-rgb: 102, 126, 234;
+}
+
+[data-cognilens-theme="blue"] {
+  --cognilens-primary: #4facfe;
+  --cognilens-secondary: #00f2fe;
+  --cognilens-primary-rgb: 79, 172, 254;
+}
+
+[data-cognilens-theme="green"] {
+  --cognilens-primary: #11998e;
+  --cognilens-secondary: #38ef7d;
+  --cognilens-primary-rgb: 17, 153, 142;
+}
+
+[data-cognilens-theme="dark"] {
+  --cognilens-primary: #434343;
+  --cognilens-secondary: #000000;
+  --cognilens-primary-rgb: 67, 67, 67;
+  --cognilens-bg: #2d2d2d;
+  --cognilens-text: #ffffff;
+}
+
+.cognilens-popup {
+  position: absolute;
+  background: linear-gradient(135deg, var(--cognilens-primary) 0%, var(--cognilens-secondary) 100%);
+  border-radius: 12px;
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.2);
+  padding: 12px;
+  z-index: 999999;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  width: 240px;
+  animation: cognilens-fadein 0.2s ease;
+}
+
+@keyframes cognilens-fadein {
+  from { opacity: 0; transform: translateY(-10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.cognilens-header {
+  color: white;
+  font-weight: 600;
+  margin-bottom: 8px;
+  font-size: 13px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 48px;
+  padding: 4px 0;
+}
+
+.cognilens-logo {
+  height: 40px;
+  width: auto;
+  max-width: 160px;
+  object-fit: contain;
+  margin-right: 12px;
+  filter: brightness(1.1) contrast(1.2);
+}
+
+.header-status {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.ai-status-indicator {
+  width: 16px;
+  height: 16px;
+  border-radius: 4px;
+  object-fit: cover;
+  animation: pulse 2s infinite;
+}
+
+.ai-status-indicator.offline {
+  opacity: 0.8;
+}
+
+.ai-status-indicator.online {
+  opacity: 1;
+}
+
+@keyframes pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.5; }
+}
+
+.ai-warning {
+  background: rgba(255, 255, 255, 0.15);
+  color: #fff;
+  padding: 6px 8px;
+  border-radius: 6px;
+  font-size: 10px;
+  margin-bottom: 8px;
+  text-align: center;
+  line-height: 1.3;
+}
+
+.cognilens-actions {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6px;
+}
+
+.cognilens-btn {
+  background: rgba(255, 255, 255, 0.15);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  color: white;
+  padding: 8px 6px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 10px;
+  font-weight: 500;
+  transition: all 0.2s ease;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  min-height: 50px;
+  text-align: center;
+}
+
+.cognilens-btn:hover {
+  background: rgba(255, 255, 255, 0.25);
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+}
+
+.cognilens-btn:active {
+  transform: translateY(0);
+}
+
+.icon-img {
+  width: 20px;
+  height: 20px;
+  border-radius: 4px;
+  object-fit: cover;
+}
+
+.label {
+  font-size: 9px;
+  line-height: 1.2;
+  font-weight: 600;
+}
+
+.cognilens-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.5);
+  z-index: 1000000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  animation: cognilens-fadein 0.3s ease;
+}
+
+.cognilens-result-container {
+  background: linear-gradient(135deg, var(--cognilens-primary) 0%, var(--cognilens-secondary) 100%);
+  border-radius: 12px;
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+  max-width: 500px;
+  max-height: 80vh;
+  width: 90%;
+  overflow: hidden;
+  animation: cognilens-fadein 0.3s ease;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+}
+
+.cognilens-result-header {
+  padding: 16px 20px;
+  background: rgba(0, 0, 0, 0.1);
+  color: white;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.cognilens-result-header h3 {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.overlay-icon {
+  width: 20px;
+  height: 20px;
+  border-radius: 4px;
+  object-fit: cover;
+}
+
+.cognilens-close-btn {
+  background: none;
+  border: none;
+  color: rgba(255, 255, 255, 0.8);
+  font-size: 18px;
+  cursor: pointer;
+  padding: 4px;
+  border-radius: 4px;
+  transition: color 0.2s ease;
+}
+
+.cognilens-close-btn:hover {
+  color: white;
+  background: rgba(255, 255, 255, 0.1);
+}
+
+.cognilens-result-content {
+  padding: 20px;
+  color: white;
+  max-height: 400px;
+  overflow-y: auto;
+}
+
+.cognilens-loading {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 40px;
+  font-size: 14px;
+  color: rgba(255, 255, 255, 0.8);
+}
+
+.cognilens-input, .cognilens-select {
+  width: 100%;
+  padding: 12px;
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.1);
+  color: white;
+  font-size: 14px;
+  font-family: inherit;
+  margin-bottom: 12px;
+  resize: vertical;
+  min-height: 80px;
+}
+
+.cognilens-input::placeholder {
+  color: rgba(255, 255, 255, 0.6);
+}
+
+.cognilens-select {
+  min-height: auto;
+  cursor: pointer;
+}
+
+.cognilens-select option {
+  background: var(--cognilens-primary);
+  color: white;
+}
+
+.cognilens-submit-btn, .cognilens-copy-btn {
+  background: rgba(255, 255, 255, 0.2);
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  color: white;
+  padding: 10px 20px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 14px;
+  font-weight: 500;
+  transition: all 0.2s ease;
+  margin: 4px;
+}
+
+.cognilens-submit-btn:hover, .cognilens-copy-btn:hover {
+  background: rgba(255, 255, 255, 0.3);
+  transform: translateY(-1px);
+}
+
+.cognilens-copy-btn {
+  margin-top: 16px;
+  display: block;
+  width: calc(100% - 40px);
+  margin-left: 20px;
+  margin-right: 20px;
+}
+
+.result-text {
+  line-height: 1.6;
+  font-size: 14px;
+}
+
+.result-text h1, .result-text h2, .result-text h3 {
+  margin: 16px 0 8px 0;
+  color: white;
+}
+
+.result-text p {
+  margin: 8px 0;
+}
+
+.result-text ul {
+  margin: 8px 0;
+  padding-left: 20px;
+}
+
+.result-text li {
+  margin: 4px 0;
+}
+
+.result-text strong {
+  font-weight: 600;
+}
+
+.result-text em {
+  font-style: italic;
+}
+
+.result-text code {
+  background: rgba(255, 255, 255, 0.1);
+  padding: 2px 4px;
+  border-radius: 4px;
+  font-family: 'Monaco', 'Menlo', monospace;
+  font-size: 13px;
+}
+
+.cognilens-ai-setup-notification {
+  position: fixed;
+  top: 20px;
+  right: 20px;
+  max-width: 350px;
+  background: linear-gradient(135deg, var(--cognilens-primary) 0%, var(--cognilens-secondary) 100%);
+  border-radius: 12px;
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+  z-index: 1000001;
+  animation: cognilens-fadein 0.3s ease;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+}
+
+.ai-setup-content {
+  color: white;
+}
+
+.ai-setup-header {
+  padding: 16px 20px;
+  background: rgba(0, 0, 0, 0.1);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-radius: 12px 12px 0 0;
+}
+
+.ai-setup-title {
+  font-weight: 600;
+  font-size: 16px;
+}
+
+.ai-setup-close {
+  background: none;
+  border: none;
+  color: rgba(255, 255, 255, 0.8);
+  font-size: 18px;
+  cursor: pointer;
+  padding: 4px;
+  border-radius: 4px;
+  transition: all 0.2s ease;
+}
+
+.ai-setup-close:hover {
+  color: white;
+  background: rgba(255, 255, 255, 0.1);
+}
+
+.ai-setup-body {
+  padding: 20px;
+}
+
+.ai-setup-body p {
+  margin: 0 0 16px 0;
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+.restart-warning {
+  background: rgba(255, 255, 255, 0.1);
+  padding: 12px;
+  border-radius: 8px;
+  margin: 12px 0;
+  font-size: 13px;
+  text-align: center;
+}
+
+.ai-setup-steps {
+  margin: 16px 0;
+}
+
+.setup-step {
+  display: flex;
+  align-items: center;
+  margin: 8px 0;
+  font-size: 13px;
+}
+
+.step-number {
+  background: rgba(255, 255, 255, 0.2);
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-right: 12px;
+  font-weight: 600;
+  font-size: 11px;
+  flex-shrink: 0;
+}
+
+.ai-setup-actions {
+  display: flex;
+  gap: 8px;
+  margin-top: 16px;
+}
+
+.setup-btn {
+  background: rgba(255, 255, 255, 0.2);
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  color: white;
+  padding: 8px 12px;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 12px;
+  font-weight: 500;
+  transition: all 0.2s ease;
+  flex: 1;
+  text-align: center;
+}
+
+.setup-btn:hover {
+  background: rgba(255, 255, 255, 0.3);
+}
+
+.setup-btn.secondary {
+  background: rgba(255, 255, 255, 0.1);
+  border-color: rgba(255, 255, 255, 0.2);
+}
+
+.cognilens-toast {
+  position: fixed;
+  bottom: 20px;
+  left: 50%;
+  transform: translateX(-50%) translateY(100px);
+  background: rgba(0, 0, 0, 0.9);
+  color: white;
+  padding: 12px 20px;
+  border-radius: 25px;
+  font-size: 14px;
+  font-weight: 500;
+  z-index: 1000002;
+  transition: all 0.3s ease;
+  max-width: 80%;
+  text-align: center;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+}
+
+.cognilens-toast.show {
+  transform: translateX(-50%) translateY(0);
+}
